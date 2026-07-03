@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from sophons.agents.agent import Agent
-from sophons.models.deepseek import DeepSeekModel
+from sophons.integrations.models.deepseek import DeepSeekModel
 
 from .critic import critique
 from .generator import generate

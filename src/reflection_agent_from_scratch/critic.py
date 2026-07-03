@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from sophons.models.deepseek import DeepSeekModel
-from sophons.types import Message
+from sophons.integrations.models.deepseek import DeepSeekModel
+from sophons.models.messages import Message
 
 from .prompts import build_critic_prompt
 from .state import ReflectionState

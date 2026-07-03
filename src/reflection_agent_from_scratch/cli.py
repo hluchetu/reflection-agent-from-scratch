@@ -119,11 +119,20 @@ def main() -> None:
         console.print()
 
         try:
-            with console.status("[dim]Researching...[/dim]", spinner="dots"):
+            with console.status("[dim]Generating draft...[/dim]", spinner="dots") as status:
+                def on_draft(draft: str, iteration: int) -> None:
+                    _print_draft(draft, iteration)
+                    status.update("[dim]Critiquing...[/dim]")
+
+                def on_critique(feedback: str, iteration: int) -> None:
+                    _print_critique(feedback, iteration)
+                    if not feedback.strip().upper().startswith("SATISFIED"):
+                        status.update("[dim]Revising...[/dim]")
+
                 state = run_reflection(
                     objective=user_input,
-                    on_draft=_print_draft,
-                    on_critique=_print_critique,
+                    on_draft=on_draft,
+                    on_critique=on_critique,
                     on_after_model=_on_after_model if args.thinking else None,
                 )
 

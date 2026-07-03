@@ -4,7 +4,7 @@ import datetime
 
 from sophons.agents.agent import Agent
 from sophons.integrations.tools import tavily_web_search
-from sophons.models.deepseek import DeepSeekModel
+from sophons.integrations.models.deepseek import DeepSeekModel
 
 from .config import settings
 from .loop import run
