@@ -48,9 +48,9 @@ User goal
 ## Models
 
 - **Generator**: `deepseek-reasoner` — chain-of-thought reasoning, runs a full ReAct loop with tools to produce a grounded draft
-- **Critic**: `deepseek-reasoner` — reads the draft and the objective, identifies gaps, contradictions, or unsupported claims
+- **Critic**: `deepseek-chat` — fast evaluation model, reads the draft and the objective, identifies gaps, contradictions, or unsupported claims
 
-Both use the same model. They behave differently because they have different system prompts and different jobs.
+The critic does not need deep reasoning — it only reads and judges. Using a faster model here cuts latency without affecting output quality.
 
 ## Tools
 

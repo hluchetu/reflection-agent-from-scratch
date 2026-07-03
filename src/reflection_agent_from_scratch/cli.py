@@ -26,7 +26,7 @@ def _print_header(thinking: bool) -> None:
     console.print()
     console.print(
         Panel.fit(
-            f"[bold white]Reflection Agent[/bold white]  [dim]deepseek-reasoner[/dim]{suffix}\n"
+            f"[bold white]Reflection Agent[/bold white]  [dim]generator: deepseek-reasoner · critic: deepseek-chat[/dim]{suffix}\n"
             "[dim]Type your question and press Enter. [bold]exit[/bold] or Ctrl+C to quit.[/dim]",
             border_style="bright_black",
             padding=(0, 2),

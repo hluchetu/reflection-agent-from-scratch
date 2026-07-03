@@ -30,9 +30,8 @@ def run_reflection(
         generator_agent.add_hook(on_after_model)
 
     critic_model = DeepSeekModel(
-        model="deepseek-reasoner",
+        model="deepseek-chat",
         api_key=settings.deepseek_api_key,
-        thinking=True,
     )
 
     return run(
